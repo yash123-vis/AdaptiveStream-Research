@@ -1,204 +1,202 @@
-<p align="center">
-  <img height="220px" src="https://github.com/online-ml/river/assets/8095957/64ad5fb6-383c-4bfb-af71-3d055a103a1a" alt="river_logo">
-</p>
+# AdaptiveStream-Research
+
+### Online Machine Learning | Incremental Learning | Concept Drift
 
 <p align="center">
-  <!-- Code quality -->
-  <a href="https://github.com/online-ml/river/actions/workflows/code-quality.yml">
-    <img src="https://github.com/online-ml/river/actions/workflows/code-quality.yml/badge.svg" alt="code-quality">
-  </a>
-  <!-- Documentation -->
-  <a href="https://riverml.xyz">
-    <img src="https://img.shields.io/website?label=docs&style=flat-square&url=https%3A%2F%2Friverml.xyz%2F" alt="documentation">
-  </a>
-  <!-- PyPI -->
-  <a href="https://pypi.org/project/river">
-    <img src="https://img.shields.io/pypi/v/river.svg?label=release&color=blue&style=flat-square" alt="pypi">
-  </a>
-  <!-- PePy -->
-  <a href="https://pepy.tech/project/river">
-    <img src="https://static.pepy.tech/badge/river?style=flat-square" alt="pepy">
-  </a>
-  <!-- Mypy -->
-  <a href="http://mypy-lang.org/">
-    <img src="http://www.mypy-lang.org/static/mypy_badge.svg" alt="mypy">
-  </a>
-  <!-- License -->
-  <a href="https://opensource.org/licenses/BSD-3-Clause">
-    <img src="https://img.shields.io/badge/License-BSD%203--Clause-blue.svg?style=flat-square" alt="bsd_3_license">
-  </a>
-  <!-- Discord -->
-  <a href="https://discord.gg/qNmrKEZMAn">
-    <img src="https://img.shields.io/badge/Discord-join%20chat-5865F2?style=flat-square&logo=discord&logoColor=white" alt="discord">
-  </a>
+  <img src="https://img.shields.io/badge/Python-3.11%2B-blue?logo=python" />
+  <img src="https://img.shields.io/badge/Domain-Online%20Machine%20Learning-purple" />
+  <img src="https://img.shields.io/badge/Framework-River-green" />
+  <img src="https://img.shields.io/badge/Focus-Research-orange" />
 </p>
 
-</br>
+---
 
-<p align="center">
-  River is a Python library for <a href="https://en.wikipedia.org/wiki/Online_machine_learning">online machine learning</a>. It aims to be the most user-friendly library for doing machine learning on streaming data. River is the result of a merger between <a href="https://github.com/MaxHalford/creme">creme</a> and <a href="https://github.com/scikit-multiflow/scikit-multiflow">scikit-multiflow</a>.
-</p>
+## About the Project
 
-## ⚡️ Quickstart
+AdaptiveStream-Research is a research-oriented workspace focused on understanding online machine learning, incremental model training, and learning under changing data distributions.
 
-As a quick example, we'll train a logistic regression to classify the [website phishing dataset](http://archive.ics.uci.edu/ml/datasets/Website+Phishing). Here's a look at the first observation in the dataset.
+Traditional machine learning models are generally trained using a fixed dataset. However, many real-world applications generate continuous streams of data, where patterns and statistical distributions can change over time.
 
-```python
->>> from pprint import pprint
->>> from river import datasets
+This project explores how machine learning models can process incoming observations sequentially, update their parameters incrementally, and adapt to evolving data.
 
->>> dataset = datasets.Phishing()
+The project uses **River**, an open-source Python framework for online machine learning, as its underlying framework.
 
->>> for x, y in dataset:
-...     pprint(x)
-...     print(y)
-...     break
-{'age_of_domain': 1,
- 'anchor_from_other_domain': 0.0,
- 'empty_server_form_handler': 0.0,
- 'https': 0.0,
- 'ip_in_url': 1,
- 'is_popular': 0.5,
- 'long_url': 1.0,
- 'popup_window': 0.0,
- 'request_from_other_domain': 0.0}
-True
+**Important:** The underlying River library is an existing open-source project. This repository retains its original source code and attribution. Independent experiments and contributions will be documented separately.
 
+## Research Objectives
+
+- Understand the fundamentals of online machine learning.
+- Explore incremental model training and prediction.
+- Study concept drift and non-stationary data.
+- Investigate adaptive learning algorithms.
+- Compare online learning approaches using appropriate evaluation metrics.
+- Examine model performance as data distributions evolve.
+
+## Understanding the Workflow
+
+Online machine learning follows an incremental learning process.
+
+```mermaid
+flowchart TD
+    A["Incoming Data Stream"] --> B["Feature Processing"]
+    B --> C["Online Model"]
+    C --> D["Generate Prediction"]
+    D --> E["Evaluate Prediction"]
+    E --> F["Receive Actual Label"]
+    F --> G["Incremental Model Update"]
+    G --> C
+    H["Concept Drift Monitoring"] --> C
 ```
 
-Now let's run the model on the dataset in a streaming fashion. We sequentially interleave predictions and model updates. Meanwhile, we update a performance metric to see how well the model is doing.
+Unlike batch learning, the model can update itself as new observations become available without retraining on the complete historical dataset.
 
-```python
->>> from river import compose
->>> from river import linear_model
->>> from river import metrics
->>> from river import preprocessing
+## Research Areas
 
->>> model = compose.Pipeline(
-...     preprocessing.StandardScaler(),
-...     linear_model.LogisticRegression()
-... )
+| Area | Description |
+|---|---|
+| Online Learning | Learning from sequential observations |
+| Incremental Learning | Updating models as new data arrives |
+| Concept Drift | Understanding changes in data distributions |
+| Adaptive Models | Investigating model adaptation |
+| Ensemble Learning | Combining multiple online learners |
+| Model Evaluation | Monitoring predictive performance |
+| Streaming Analytics | Processing continuous data streams |
 
->>> metric = metrics.Accuracy()
+## Technology Stack
 
->>> for x, y in dataset:
-...     y_pred = model.predict_one(x)      # make a prediction
-...     metric.update(y, y_pred)           # update the metric
-...     model.learn_one(x, y)              # make the model learn
+- Python
+- River
+- NumPy
+- Pandas
+- Scikit-learn
+- Matplotlib
+- Git and GitHub
 
->>> metric
-Accuracy: 89.28%
+## Installation
 
+Clone this repository:
+
+```bash
+git clone https://github.com/yash123-vis/AdaptiveStream-Research.git
+cd AdaptiveStream-Research
 ```
 
-Of course, this is just a contrived example. We welcome you to check the [introduction](https://riverml.xyz/dev/introduction/installation/) section of the documentation for a more thorough tutorial.
+Create a virtual environment:
 
-## 🛠 Installation
+```bash
+python -m venv .venv
+```
 
-River is intended to work with **Python 3.11 and above**. Installation can be done with `pip`:
+Activate it on Windows:
 
-```sh
+```bash
+.venv\Scripts\activate
+```
+
+Install the River package:
+
+```bash
 pip install river
 ```
 
-There are [wheels available](https://pypi.org/project/river/#files) for Linux, MacOS, and Windows. This means you most probably won't have to build River from source.
+Install additional analysis libraries:
 
-River's core online interface (`learn_one` / `predict_one`) has no `pandas` dependency. The mini-batch interface (`learn_many`, `predict_many`, `predict_proba_many`, `transform_many`) is built on `pandas` and is opt-in:
-
-```sh
-pip install "river[pandas]"
+```bash
+pip install numpy pandas scikit-learn matplotlib
 ```
 
-You can install the latest development version from GitHub as so:
+## Example: Incremental Classification
 
-```sh
-pip install git+https://github.com/online-ml/river --upgrade
-pip install git+ssh://git@github.com/online-ml/river.git --upgrade  # using SSH
+The following example demonstrates the basic online learning workflow using River.
+
+```python
+from river import datasets
+from river import compose
+from river import linear_model
+from river import metrics
+from river import preprocessing
+
+# Load a streaming dataset
+dataset = datasets.Phishing()
+
+# Define an incremental learning pipeline
+model = compose.Pipeline(
+    preprocessing.StandardScaler(),
+    linear_model.LogisticRegression()
+)
+
+# Initialize evaluation metric
+metric = metrics.Accuracy()
+
+# Process observations sequentially
+for x, y in dataset:
+
+    # Generate prediction
+    prediction = model.predict_one(x)
+
+    # Evaluate prediction
+    metric.update(y, prediction)
+
+    # Incrementally update the model
+    model.learn_one(x, y)
+
+print("Final Accuracy:", metric)
 ```
 
-This method requires having Cython and Rust installed on your machine.
+This example illustrates the predict-then-learn workflow. It is not a reported experimental result from this repository.
 
-## 🔮 Features
+## Planned Experiments
 
-River provides online implementations of the following family of algorithms:
+The following experiments are proposed for future development:
 
-- Linear models, with a wide array of optimizers
-- Decision trees and random forests
-- (Approximate) nearest neighbors
-- Anomaly detection
-- Drift detection
-- Recommender systems
-- Time series forecasting
-- Bandits
-- Factorization machines
-- Imbalanced learning
-- Clustering
-- Bagging/boosting/stacking
-- Active learning
+**1. Online Classification**
 
-River also provides other online utilities:
+Evaluate incremental classifiers on streaming datasets.
 
-- Feature extraction and selection
-- Online statistics and metrics
-- Preprocessing
-- Built-in datasets
-- Progressive model validation
-- Model pipelines
+**2. Concept Drift Analysis**
 
-Check out [the API](https://riverml.xyz/latest/api/overview/) for a comprehensive overview
+Study how model performance changes when the underlying data distribution evolves.
 
-## 🤔 Should I be using River?
+**3. Adaptive Learning**
 
-You should ask yourself if you need online machine learning. The answer is likely no. Most of the time batch learning does the job just fine. An online approach might fit the bill if:
+Investigate how online models respond to changing patterns.
 
-- You want a model that can learn from new data without having to revisit past data.
-- You want a model which is robust to [concept drift](https://en.wikipedia.org/wiki/Concept_drift).
-- You want to develop your model in a way that is closer to what occurs in a production context, which is usually event-based.
+**4. Performance Evaluation**
 
-Some specificities of River are that:
+Compare predictive performance, processing time, and adaptation behaviour.
 
-- It focuses on clarity and user experience, more so than performance.
-- It's very fast at processing one sample at a time. Try it, you'll see.
-- It plays nicely with the rest of Python's ecosystem.
+**5. Ensemble Learning**
 
-## 🔗 Useful links
+Explore the effectiveness of combining multiple incremental learners.
 
-- [Documentation](https://riverml.xyz)
-- [Package releases](https://pypi.org/project/river/#history)
-- [awesome-online-machine-learning](https://github.com/online-ml/awesome-online-machine-learning)
-- [2022 presentation at GAIA](https://www.youtube.com/watch?v=nzFTmJnIakk&list=PLIU25-FciwNaz5PqWPiHmPCMOFYoEsJ8c&index=5)
-- [Online Clustering: Algorithms, Evaluation, Metrics, Applications and Benchmarking](https://dl.acm.org/doi/10.1145/3534678.3542600) from [KDD'22](https://kdd.org/kdd2022/).
+Experimental results and visualizations will be added after implementation and validation.
 
-## 👐 Contributing
+## Repository Structure
 
-Feel free to contribute in any way you like, we're always open to new ideas and approaches.
-
-- [Open a discussion](https://github.com/online-ml/river/discussions/new) if you have any question or enquiry whatsoever. It's more useful to ask your question in public rather than sending us a private email. It's also encouraged to open a discussion before contributing, so that everyone is aligned and unnecessary work is avoided.
-- Feel welcome to [open an issue](https://github.com/online-ml/river/issues/new/choose) if you think you've spotted a bug or a performance issue.
-- Our [roadmap](https://github.com/orgs/online-ml/projects/3?query=is%3Aopen+sort%3Aupdated-desc) is public. Feel free to work on anything that catches your eye, or to make suggestions.
-
-Please check out the [contribution guidelines](https://github.com/online-ml/river/blob/main/CONTRIBUTING.md) if you want to bring modifications to the code base.
-
-## 🤝 Affiliations
-
-<p align="center">
-  <img width="70%" src="https://docs.google.com/drawings/d/e/2PACX-1vSagEhWAjDsb0c24En_fhWAf9DJZbyh5YjU7lK0sNowD2m9uv9TuFm-U77k6ObqTyN2mP05Avf6TCJc/pub?w=2073&h=1127" alt="affiliations">
-</p>
-
-## 💬 Citation
-
-If River has been useful to you, and you would like to cite it in a scientific publication, please refer to the [paper](https://www.jmlr.org/papers/volume22/20-1380/20-1380.pdf) published at JMLR:
-
-```bibtex
-@article{montiel2021river,
-  title={River: machine learning for streaming data in Python},
-  author={Montiel, Jacob and Halford, Max and Mastelini, Saulo Martiello
-          and Bolmier, Geoffrey and Sourty, Raphael and Vaysse, Robin and Zouitine, Adil
-          and Gomes, Heitor Murilo and Read, Jesse and Abdessalem, Talel and others},
-  year={2021}
-}
+```text
+AdaptiveStream-Research/
+│
+├── river/               # Original River framework source
+├── tests/               # Original framework tests
+├── docs/                # Framework documentation
+├── benchmarks/          # Framework benchmarks
+├── rust_src/            # Rust components
+│
+├── research/            # Space for independent experiments
+│   ├── experiments/
+│   ├── results/
+│   └── datasets/
+│
+├── images/              # Project visualizations
+│
+├── README.md
+├── LICENSE
+├── CITATION.bib
+└── pyproject.toml
 ```
 
-## 📝 License
 
-River is free and open-source software licensed under the [3-clause BSD license](https://github.com/online-ml/river/blob/main/LICENSE).
+
+---
+
+*Exploring adaptive and incremental machine learning for evolving data streams.*
